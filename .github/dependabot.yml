@@ -1,0 +1,25 @@
+# 依存パッケージの更新PRを月に1回、まとめて作る（マージは中身を見てから手動で）。PR では deploy.yml のビルド確認が走る
+version: 2
+updates:
+  # サイト本体
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly, time: '09:00', timezone: Asia/Tokyo }
+    # 直接使っているものだけでなく、その先で使われているものも更新する（脆弱性の通知はほとんどがこちら）
+    allow: [{ dependency-type: all }]
+    groups:
+      # 互換性が保たれる更新は1つのPRに。大きな版の更新は、壊れたときに原因が分かるよう別々のPRになる
+      site: { update-types: [minor, patch] }
+  # いいねの API（マージしたあと、手元の worker/ で pnpm run deploy するまで公開中のものは変わらない）
+  - package-ecosystem: npm
+    directory: /worker
+    schedule: { interval: monthly, time: '09:00', timezone: Asia/Tokyo }
+    allow: [{ dependency-type: all }]
+    groups:
+      worker: { update-types: [minor, patch] }
+  # GitHub Actions のワークフローで使うアクション
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly, time: '09:00', timezone: Asia/Tokyo }
+    groups:
+      actions: { patterns: ['*'] }
