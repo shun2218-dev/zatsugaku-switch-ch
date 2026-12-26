@@ -11,7 +11,7 @@ const date = (d: string) => new Intl.DateTimeFormat(locale, { timeZone: 'Asia/To
   <div class="visitors">
     <p>{lang === 'en' ? 'Visitors' : 'サイトの訪問者'} <span class="visitors-num">{visitors.total.toLocaleString(locale)}</span>{lang === 'ja' && '人'}</p>
     <p class="visitors-note">{lang === 'en'
-      ? <>Since {date(visitors.since)} <span>(as of <time datetime={visitors.fetchedAt}>{date(visitors.fetchedAt)}</time>)</span></>
-      : <>{date(visitors.since)}からの累計<span>（<time datetime={visitors.fetchedAt}>{date(visitors.fetchedAt)}</time> 時点）</span></>}</p>
+      ? <>Since {date(visitors.since)} <span>(as of <time datetime={visitors.fetchedAt}>{date(visitors.fetchedAt)}</time>)</span> <span>Not updated in real time</span></>
+      : <>{date(visitors.since)}からの累計<span>（<time datetime={visitors.fetchedAt}>{date(visitors.fetchedAt)}</time> 時点）</span><span>※リアルタイムの数字ではありません</span></>}</p>
   </div>
 )}
