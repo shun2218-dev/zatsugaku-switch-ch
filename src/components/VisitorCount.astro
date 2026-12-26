@@ -1,0 +1,17 @@
+---
+// フッターに出す、サイトの累計の訪問者数（Google アナリティクス）。取れなかったビルドでは何も出さない
+import { visitors } from '../lib/analytics';
+import type { Lang } from '../lib/i18n';
+interface Props { lang?: Lang }
+const { lang = 'ja' } = Astro.props;
+const locale = lang === 'en' ? 'en-US' : 'ja-JP';
+const date = (d: string) => new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(d));
+---
+{visitors && (
+  <div class="visitors">
+    <p>{lang === 'en' ? 'Visitors' : 'サイトの訪問者'} <span class="visitors-num">{visitors.total.toLocaleString(locale)}</span>{lang === 'ja' && '人'}</p>
+    <p class="visitors-note">{lang === 'en'
+      ? <>Since {date(visitors.since)} <span>(as of <time datetime={visitors.fetchedAt}>{date(visitors.fetchedAt)}</time>)</span></>
+      : <>{date(visitors.since)}からの累計<span>（<time datetime={visitors.fetchedAt}>{date(visitors.fetchedAt)}</time> 時点）</span></>}</p>
+  </div>
+)}

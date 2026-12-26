@@ -30,3 +30,7 @@ export const noteIconSvg = (className = 'icon') =>
 // YouTube で再生することを示すアイコン: 角丸の画面と再生マーク
 export const playIconSvg = (className = 'icon') =>
   svg('<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/>', className);
+
+// 「いいね」のアイコン: 親指を立てた手（ハートは「からだ」のカテゴリで使っている）
+export const likeIconSvg = (className = 'icon') =>
+  svg('<path d="M7.5 10.5v10H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z"/><path d="M7.5 10.5L11.5 3a2.5 2.5 0 0 1 2.5 2.5V9h5a2 2 0 0 1 2 2.3l-1.2 7.5a2 2 0 0 1-2 1.7H7.5"/>', className);

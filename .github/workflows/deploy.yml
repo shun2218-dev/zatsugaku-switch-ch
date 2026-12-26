@@ -34,6 +34,9 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
           PUBLIC_GA_ID: ${{ vars.GA_ID }}
+          PUBLIC_LIKES_API: ${{ vars.LIKES_API }}
+          GA_PROPERTY_ID: ${{ vars.GA_PROPERTY_ID }}
+          GA_SERVICE_ACCOUNT_KEY: ${{ secrets.GA_SERVICE_ACCOUNT_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && vars.SITE_URL != ''

@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import { alternatesOf } from '../lib/i18n';
-import { SITE, GA_ID } from '../lib/site';
+import { SITE, GA_ID, LIKES_API } from '../lib/site';
+import { visitors } from '../lib/analytics';
 import { youtube } from '../lib/youtube';
 
-// アクセス解析・YouTube API Services を使っていないビルドでは、その項目を出さずに番号を詰める
+// いいね・アクセス解析・YouTube API Services を使っていないビルドでは、その項目を出さずに番号を詰める
 let n = 0;
 const num = () => ++n;
 ---
 <Base title="プライバシーポリシー" description="雑学スイッチ公式サイトのプライバシーポリシーです。" alternates={alternatesOf('/privacy/')}>
   <article class="article prose narrow">
     <h1 class="page-title">プライバシーポリシー</h1>
-    <p class="meta">最終更新: 2026年10月12日</p>
+    <p class="meta">最終更新: 2026年12月26日</p>
 
     <h2>{num()}. 取得する情報</h2>
     <p>本サイトは、閲覧者の氏名やメールアドレスなどの個人情報を入力していただく機能を持っていません。{GA_ID ? '本サイトでは、アクセス解析のために Google アナリティクスの Cookie を使用しています（「アクセス解析」の項をご覧ください）。' : '本サイト自身はCookieを使用していません。'}お問い合わせは、次項の Google フォームで受け付けています。</p>
@@ -25,6 +26,14 @@ const num = () => ++n;
     <h2>{num()}. YouTube 動画の埋め込み</h2>
     <p>記事内の動画は、YouTube のプライバシー強化モードで埋め込んでいます。記事ページを開くと YouTube のプレーヤーが読み込まれ、Google による情報の取り扱いが適用されます。詳しくは <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google プライバシーポリシー</a> をご確認ください。</p>
 
+    {LIKES_API && (
+      <>
+        <h2>{num()}. 記事の「いいね」</h2>
+        <p>「いいね」を押すと、同じブラウザから何度も数えないように、無作為に作った識別用のIDと、いいねした記事の一覧をブラウザのローカルストレージに保存します。このIDと記事の番号、押した日時は、Cloudflare, Inc. のサービス（Cloudflare Workers・D1）に送信・保存し、いいねの数を数えるためだけに使います。氏名など個人を特定する情報は含まれません。もう一度押して取り消すと、保存した記録は削除されます。</p>
+        <p>いいねの数を表示・送信するときは Cloudflare のサーバーと通信します。送信の際のIPアドレスは、短時間の大量送信を防ぐ判定にだけ使い、本サイトでは保存しません。Cloudflare での情報の取り扱いは <a href="https://www.cloudflare.com/ja-jp/privacypolicy/" target="_blank" rel="noopener">Cloudflare のプライバシーポリシー</a> をご確認ください。</p>
+      </>
+    )}
+
     {youtube && (
       <>
         <h2>{num()}. YouTube API Services の利用</h2>
@@ -35,7 +44,7 @@ const num = () => ++n;
     {GA_ID && (
       <>
         <h2>{num()}. アクセス解析</h2>
-        <p>本サイトでは、どの記事がよく読まれているかを把握してサイトを改善するために、Google LLC のアクセス解析ツール「Google アナリティクス」を使用しています。Google アナリティクスは Cookie を使用して、閲覧したページ、ページを開いたきっかけ（検索・リンク元など）、サイト内でのクリック、おおよその地域、端末やブラウザの種類などの情報を Google に送信します。これらの情報に、氏名など個人を特定する情報は含まれません。</p>
+        <p>本サイトでは、どの記事がよく読まれているかを把握してサイトを改善するために、Google LLC のアクセス解析ツール「Google アナリティクス」を使用しています。Google アナリティクスは Cookie を使用して、閲覧したページ、ページを開いたきっかけ（検索・リンク元など）、サイト内でのクリック、おおよその地域、端末やブラウザの種類などの情報を Google に送信します。これらの情報に、氏名など個人を特定する情報は含まれません。{visitors && 'サイトの下部に表示している訪問者数は、この Google アナリティクスで集計した合計の人数です。'}</p>
         <p>送信された情報は Google によって収集・処理されます。詳しくは <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a> をご確認ください。収集を望まない場合は、ブラウザの設定で Cookie を無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a> を利用して停止できます。</p>
       </>
     )}

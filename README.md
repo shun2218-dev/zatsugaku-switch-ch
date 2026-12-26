@@ -70,6 +70,38 @@ pnpm build
 3. GitHub の Settings → Secrets and variables → Actions → **Secrets** に `YOUTUBE_API_KEY` として登録する
 4. ローカルで確かめるときは、リポジトリ直下の `.env`（git 管理外）に `YOUTUBE_API_KEY=...` を書く
 
+## サイトの訪問者数
+
+フッターに、サイトを公開した 2026年10月12日からの累計の訪問者数を出す。値はビルドのときに Google アナリティクス 4 の Data API から取る（`src/lib/analytics.ts`）。GA の「総ユーザー数」なので、公開した日からの分がそのまま入り、同じブラウザでまた来た人は二重に数えない。広告ブロックなどで GA に送られなかった人は入らない。未設定・取得に失敗したときは、訪問者数を出さずにビルドする。
+
+1. Google Cloud Console で「Google Analytics Data API」を有効にし、サービスアカウントを作って JSON の鍵を発行する（プロジェクトのロールは不要）
+2. GA の「管理」→「プロパティのアクセス管理」で、サービスアカウントのメールアドレスを「閲覧者」で追加する
+3. GitHub の Variables に `GA_PROPERTY_ID`（「プロパティの詳細」にある数字のID。`G-` の測定IDとは別）、Secrets に `GA_SERVICE_ACCOUNT_KEY`（JSON の中身をそのまま）を登録する
+
+## 記事の「いいね」
+
+記事の最後に「いいね」ボタンと数を出す。GitHub Pages だけでは数を保存できないので、`worker/` の API（Cloudflare Workers + D1）に置く。日本語と英語の記事で数は共通。
+
+- ログインがないので「1ブラウザ1記事1回」。ブラウザで作った乱数のIDを localStorage に置いて見分ける。もう一度押すと取り消せる
+- 書き込みはこのサイトからだけ受けつけ、同じ IP アドレスからは1分に30回まで。IP アドレスは保存しない
+- Variables の `LIKES_API` が未登録なら、ボタンもプライバシーポリシーの項も出ない
+- 押すと GA に `like` / `unlike` のイベントを送る
+
+API は https://api.zatsugaku-switch.com で公開済み（2026年12月26日）。別のアカウントなどで一から作り直すときの手順:
+
+```bash
+cd worker
+pnpm install
+pnpm wrangler login
+pnpm wrangler d1 create zatsugaku-switch-likes   # 表示された database_id で wrangler.jsonc を書き換える
+pnpm migrate
+pnpm run deploy                                  # https://api.zatsugaku-switch.com に公開（DNS も自動で入る）
+```
+
+そのあと GitHub の Variables に `LIKES_API` = `https://api.zatsugaku-switch.com` を登録し、`deploy.yml` を動かす。API を直したときは `pnpm run deploy` をやり直す（GitHub Actions では公開しない）。
+
+手元で確かめるときは、`worker/` で `pnpm dev`、別の端末で `PUBLIC_LIKES_API=http://localhost:8787 pnpm dev`。
+
 ## 記事の加筆（notes）
 
 `src/notes/<YouTube動画ID>.md` を置くと、その動画の記事に差し込まれる。見本: `src/notes/ucWGOsTcOcE.md`

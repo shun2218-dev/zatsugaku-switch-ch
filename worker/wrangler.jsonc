@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zatsugaku-switch-likes",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "api.zatsugaku-switch.com", "custom_domain": true }],
+  "vars": {
+    // 記事があるかを確かめる先と、書き込みを受けつけるサイト
+    "SITE_ORIGIN": "https://zatsugaku-switch.com",
+    "ALLOWED_ORIGINS": "https://zatsugaku-switch.com,http://localhost:4321"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "zatsugaku-switch-likes", "database_id": "e4b52b27-eafd-4b43-87cd-0bb583eafc47" }
+  ],
+  // 同じ IP アドレスからの書き込みは1分に30回まで。IP アドレスはこの判定だけに使い、保存しない
+  "ratelimits": [
+    { "name": "WRITE_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }
+  ]
+}

@@ -1,0 +1,24 @@
+---
+// 記事の「いいね」。数は worker/ の API に置き、日本語と英語の記事で共通。API が未設定のビルドでは出さない
+import { LIKES_API } from '../lib/site';
+import { likeIconSvg } from '../lib/icons';
+import type { Lang } from '../lib/i18n';
+interface Props { id: string; lang?: Lang }
+const { id, lang = 'ja' } = Astro.props;
+const L = {
+  ja: { lead: 'この雑学が面白かったら', like: 'いいね', unit: '件', failed: '送信できませんでした。時間をおいてもう一度お試しください。' },
+  en: { lead: 'Enjoyed this one?', like: 'Like', unit: '', failed: 'Could not send. Please try again later.' },
+}[lang];
+---
+{LIKES_API && (
+  <div class="like" data-like data-api={`${LIKES_API}/likes/${id}`} data-video-id={id} data-failed={L.failed}>
+    <span class="like-lead">{L.lead}</span>
+    <button type="button" class="like-btn" aria-pressed="false" data-ga-video-id={id}><Fragment set:html={likeIconSvg()} />{L.like}</button>
+    <span class="like-count" hidden><span data-like-count></span>{L.unit}</span>
+    <span class="like-status" role="status"></span>
+  </div>
+)}
+<script>
+  import { startLikes } from '../lib/likes';
+  startLikes();
+</script>
