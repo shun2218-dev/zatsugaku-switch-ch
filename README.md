@@ -87,13 +87,13 @@ pnpm build
 - Variables の `LIKES_API` が未登録なら、ボタンもプライバシーポリシーの項も出ない
 - 押すと GA に `like` / `unlike` のイベントを送る
 
-最初の公開（Cloudflare のアカウントは、ドメインを管理しているもの）:
+API は https://api.zatsugaku-switch.com で公開済み（2026年12月26日）。別のアカウントなどで一から作り直すときの手順:
 
 ```bash
 cd worker
 pnpm install
 pnpm wrangler login
-pnpm wrangler d1 create zatsugaku-switch-likes   # 表示された database_id を wrangler.jsonc に書く
+pnpm wrangler d1 create zatsugaku-switch-likes   # 表示された database_id で wrangler.jsonc を書き換える
 pnpm migrate
 pnpm run deploy                                  # https://api.zatsugaku-switch.com に公開（DNS も自動で入る）
 ```

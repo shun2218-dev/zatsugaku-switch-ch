@@ -11,9 +11,8 @@
     "SITE_ORIGIN": "https://zatsugaku-switch.com",
     "ALLOWED_ORIGINS": "https://zatsugaku-switch.com,http://localhost:4321"
   },
-  // database_id は `wrangler d1 create zatsugaku-switch-likes` で表示される値に置き換える（秘密の値ではない）
   "d1_databases": [
-    { "binding": "DB", "database_name": "zatsugaku-switch-likes", "database_id": "00000000-0000-0000-0000-000000000000" }
+    { "binding": "DB", "database_name": "zatsugaku-switch-likes", "database_id": "e4b52b27-eafd-4b43-87cd-0bb583eafc47" }
   ],
   // 同じ IP アドレスからの書き込みは1分に30回まで。IP アドレスはこの判定だけに使い、保存しない
   "ratelimits": [
