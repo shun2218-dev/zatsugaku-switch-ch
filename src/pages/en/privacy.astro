@@ -1,18 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { SITE, GA_ID } from '../../lib/site';
+import { SITE, GA_ID, LIKES_API } from '../../lib/site';
+import { visitors } from '../../lib/analytics';
 import { youtube } from '../../lib/youtube';
 import { alternatesOf } from '../../lib/i18n';
 
 // 日本語版（/privacy/）の英訳。中身を変えるときは日本語版と一緒に直す
-// アクセス解析・YouTube API Services を使っていないビルドでは、その項目を出さずに番号を詰める
+// いいね・アクセス解析・YouTube API Services を使っていないビルドでは、その項目を出さずに番号を詰める
 let n = 0;
 const num = () => ++n;
 ---
 <Base lang="en" title="Privacy policy" description="The privacy policy of the official Zatsugaku Switch website." alternates={alternatesOf('/privacy/')}>
   <article class="article prose narrow">
     <h1 class="page-title">Privacy policy</h1>
-    <p class="meta">Last updated: October 12, 2026</p>
+    <p class="meta">Last updated: December 26, 2026</p>
     <p class="translation-note">This is an English translation of the <a href="/privacy/" lang="ja" hreflang="ja">Japanese privacy policy</a>, provided for convenience. If the two differ, the Japanese version prevails.</p>
 
     <h2>{num()}. Information we collect</h2>
@@ -27,6 +28,14 @@ const num = () => ++n;
     <h2>{num()}. Embedded YouTube videos</h2>
     <p>Videos in the articles are embedded using YouTube’s privacy-enhanced mode. When you open an article page, the YouTube player is loaded and Google’s handling of information applies. For details, see the <a href="https://policies.google.com/privacy?hl=en" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
 
+    {LIKES_API && (
+      <>
+        <h2>{num()}. Article likes</h2>
+        <p>When you press “Like”, a randomly generated ID and the list of articles you liked are saved in your browser’s local storage, so that the same browser is not counted more than once. This ID, the article’s ID and the time you pressed the button are sent to and stored on services provided by Cloudflare, Inc. (Cloudflare Workers and D1), and are used only to count likes. They do not include anything that identifies you personally, such as your name. If you press the button again to undo your like, the stored record is deleted.</p>
+        <p>Your browser communicates with Cloudflare’s servers to show and send likes. Your IP address is used only to prevent large numbers of requests in a short time, and this site does not store it. For how Cloudflare handles information, see the <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>.</p>
+      </>
+    )}
+
     {youtube && (
       <>
         <h2>{num()}. Use of YouTube API Services</h2>
@@ -37,7 +46,7 @@ const num = () => ++n;
     {GA_ID && (
       <>
         <h2>{num()}. Access analytics</h2>
-        <p>To understand which articles are read and to improve the site, we use Google Analytics, an analytics tool provided by Google LLC. Google Analytics uses cookies to send information to Google, such as the pages you view, how you arrived at a page (search, referring site, etc.), clicks within the site, your approximate region, and the type of device and browser. This information does not include anything that identifies you personally, such as your name.</p>
+        <p>To understand which articles are read and to improve the site, we use Google Analytics, an analytics tool provided by Google LLC. Google Analytics uses cookies to send information to Google, such as the pages you view, how you arrived at a page (search, referring site, etc.), clicks within the site, your approximate region, and the type of device and browser. This information does not include anything that identifies you personally, such as your name.{visitors && ' The visitor count shown at the bottom of the site is the total number of people counted by Google Analytics.'}</p>
         <p>The information sent is collected and processed by Google. For details, see <a href="https://policies.google.com/technologies/partner-sites?hl=en" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>. If you do not want your information collected, you can disable cookies in your browser or use the <a href="https://tools.google.com/dlpage/gaoptout?hl=en" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.</p>
       </>
     )}

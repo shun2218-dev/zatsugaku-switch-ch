@@ -22,6 +22,9 @@ export const SITE_EN = {
 const gaId = import.meta.env.PUBLIC_GA_ID ?? '';
 export const GA_ID = /^G-[A-Z0-9]+$/.test(gaId) ? gaId : '';
 
+// 記事の「いいね」の API（worker/）。CI では Variables の LIKES_API から渡す。未設定ならボタンを出さない
+export const LIKES_API = (import.meta.env.PUBLIC_LIKES_API ?? '').replace(/\/+$/, '');
+
 export const subscribeUrl = `${SITE.channelUrl}?sub_confirmation=1`;
 
 /** お問い合わせフォームを「内容の誤り」と対象の記事を入れた状態で開くURL */

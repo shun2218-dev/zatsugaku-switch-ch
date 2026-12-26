@@ -372,6 +372,17 @@ html[lang='en'] .prose { font-size: 1.12rem; line-height: 1.75; }
 .report { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 18px 22px; border: 1.5px dashed #b9b2a2; border-radius: 18px; }
 .report p { margin: 0; }
 .report .btn { min-height: 44px; font-size: .9rem; }
+.like { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.like-lead { margin-right: 6px; font-size: .95rem; font-weight: 700; }
+.like-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 2px solid var(--navy); border-radius: 999px; background: var(--surface); color: var(--navy); font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; transition: background .15s; }
+.like-btn:hover { background: var(--amber-soft); }
+.like-btn[aria-pressed='true'] { background: var(--amber); }
+.like-btn[aria-pressed='true']:hover { background: var(--amber-hover); }
+.like-btn .icon { width: 1.3em; height: 1.3em; }
+.like-count { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+.like-status { flex-basis: 100%; font-size: .88rem; color: var(--muted); }
+.like-status:empty { display: none; }
+.article-main > .like ~ .share { margin-top: 24px; }
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 24px; border-top: 1px solid var(--line); }
 .share-label { margin-right: 6px; font-size: .95rem; font-weight: 700; }
 .share-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; font: inherit; font-size: .88rem; font-weight: 700; cursor: pointer; text-decoration: none; color: #fff; }
@@ -409,6 +420,10 @@ html[lang='en'] .prose { font-size: 1.12rem; line-height: 1.75; }
 .footer-name { margin-bottom: 8px !important; font-family: var(--font-display); font-weight: 900; font-size: 1.35rem; color: var(--amber); }
 .footer-lang { margin-top: 16px !important; }
 /* ヘッダーの言語切り替えは狭い画面で省くので、フッターにももう一方の言語へのリンクを置く */
+.visitors { margin-top: 20px; }
+.visitors-num { margin: 0 .15em; font-family: var(--font-display); font-weight: 900; font-size: 1.35rem; color: #fff; font-variant-numeric: tabular-nums; }
+.visitors .visitors-note { color: var(--on-dark-muted); font-size: .78rem; }
+.visitors-note span { display: inline-block; } /* 「◯日 時点」の途中で折り返さない */
 .footer-lang a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2em; border: 1px solid rgb(255 255 255 / .3); border-radius: 999px; color: #fff; font-weight: 700; text-decoration: none; }
 .footer-lang a:hover { border-color: var(--amber); color: var(--amber); }
 .footer-nav { flex: 1 1 160px; }

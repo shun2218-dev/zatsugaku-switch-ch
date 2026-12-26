@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import YouTubeEmbed from './YouTubeEmbed.astro';
+import LikeButton from './LikeButton.astro';
 import Share from './Share.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import CategoryIcon from './CategoryIcon.astro';
@@ -159,6 +160,7 @@ const jsonLd = [
           <a class="btn btn-ghost" href={reportUrl(`${article.title}（${url.href}）`)} target="_blank" rel="noopener">Report an error<span class="visually-hidden"> (contact form in Japanese, opens in a new tab)</span></a>
         </div>
 
+        <LikeButton id={video.id} lang="en" />
         <Share title={article.title} url={url} id={video.id} lang="en" />
       </div>
     </div>

@@ -1,0 +1,5 @@
+# サイト本体とは別に入れる（サイトの CI に wrangler を入れないため）
+allowBuilds:
+  esbuild: true
+  workerd: true
+  sharp: false

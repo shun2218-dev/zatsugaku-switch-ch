@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import VideoCard from './VideoCard.astro';
 import { smallImage } from '../lib/images';
 import YouTubeEmbed from './YouTubeEmbed.astro';
+import LikeButton from './LikeButton.astro';
 import Share from './Share.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import CategoryIcon from './CategoryIcon.astro';
@@ -147,6 +148,7 @@ const jsonLd = [
           <a class="btn btn-ghost" href={reportUrl(`${video.title}（${url.href}）`)} target="_blank" rel="noopener">誤りを報告する<span class="visually-hidden">（お問い合わせフォームが新しいタブで開きます）</span></a>
         </div>
 
+        <LikeButton id={video.id} />
         <Share title={video.title} url={url} id={video.id} />
       </div>
     </div>
