@@ -31,7 +31,7 @@ jobs:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       COMMIT_MESSAGE: 'content: 英語版を追加・更新（GitHub Actions）'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref }}
           token: ${{ secrets.TRANSLATE_TOKEN || github.token }}
@@ -45,8 +45,8 @@ jobs:
           else
             echo 'skip=0' >> "$GITHUB_OUTPUT"
           fi
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: pnpm
